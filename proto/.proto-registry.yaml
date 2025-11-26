@@ -1,0 +1,46 @@
+# https://github.com/syralon/proto-registry
+# go install github.com/syralon/proto-registry/cmd/proto-registry@latest
+# proto-registry update
+# proto-registry run
+includes:
+  - .
+
+sources:
+  - ./reddy/authorize/*.proto
+  - ./reddy/skeleton/*.proto
+
+dependencies:
+  #- repo: github.com/googleapis/googleapis
+  #  version: master
+  #  path: googleapis
+
+  - repo: github.com/bufbuild/protovalidate
+    version: v1.0.0
+    path: protovalidate/proto/protovalidate
+
+  - repo: github.com/grpc-ecosystem/grpc-gateway
+    version: v2.27.3
+
+  #- repo: github.com/google/gnostic
+  #  version: v0.7.0
+  #  path: gnostic
+
+plugins:
+  - name: go
+    out: .
+    opts:
+      - paths=source_relative
+  - name: go-grpc
+    out: .
+    opts:
+      - paths=source_relative
+
+  - name: grpc-gateway
+    out: .
+    opts:
+      - paths=source_relative
+
+  - name: openapi
+    out: ./reddy/authorize
+    ignores:
+      - ./reddy/skeleton/*.proto

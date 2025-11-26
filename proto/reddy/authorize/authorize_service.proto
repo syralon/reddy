@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package reddy.authorize;
+
+import "google/api/annotations.proto";
+import "openapiv3/annotations.proto";
+
+option go_package = "github.com/syralon/reddy/proto/reddy/authorize";
+
+message OAuth2Server {
+  string code = 1;
+  string name = 2;
+  string icon = 3;
+}
+
+message AvailableRequest {}
+
+message AvailableResponse {
+  repeated OAuth2Server oauth2_servers = 1;
+}
+
+message LoginRequest {
+  string code = 1;
+}
+message LoginResponse {
+  string redirect = 1;
+}
+
+message AuthorizeRequest {
+  string token = 1;
+}
+
+message AuthorizeResponse {
+  string id = 1;
+}
+
+service AuthorizeService {
+  rpc Available(AvailableRequest) returns (AvailableResponse) {
+    option (google.api.http) = {get: "/v1/authorize/available"};
+    option (openapi.v3.operation)={
+      summary: "The Available Servers List"
+      description: "Get the available servers list."
+    };
+  }
+  rpc Login(LoginRequest) returns (LoginResponse) {
+    option (google.api.http) = {get: "/v1/authorize/login"};
+  }
+
+  rpc Authorize(AuthorizeRequest) returns (AuthorizeResponse);
+}

@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package reddy.skeleton;
+
+option go_package = "github.com/syralon/reddy/proto/reddy/skeleton";
+
+service SkeletonService {
+  rpc WriteTo(WriteToRequest) returns (WriteToResponse);
+}
+
+message WriteToRequest {
+  repeated string to = 1;
+  bytes data = 2;
+}
+
+message WriteToResponse {}

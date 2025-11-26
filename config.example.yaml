@@ -1,0 +1,31 @@
+gateway:
+  listen: 0.0.0.0:8000
+
+grpc:
+  listen: 0.0.0.0:9000
+
+skeleton:
+  listen: 0.0.0.0:9001
+  protocol: KCP
+  max_conn: 1024
+  skip_authorize: true
+  encrypt:
+    salt: foo
+    password: bar
+  data_shards: 10
+  parity_shards: 3
+
+authorize:
+  - code: github
+    name: Github
+    icon:
+    client_id: xxx
+    client_secret: xxx
+    endpoint:
+      auth_url: https://github.com/login/oauth/authorize
+      device_auth_url: https://github.com/login/device/code
+      token_url: https://github.com/login/oauth/access_token
+    redirect_url: https://example.com/example
+    scopes:
+      - s1
+      - s2

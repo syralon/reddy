@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package reddy.skeleton;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/syralon/reddy/proto/reddy/skeleton";
+
+message IdentityPacket {
+  string token = 1;
+  string id = 2;
+}
+
+message CommonPacket {
+  string sequence = 1;
+  google.protobuf.Timestamp timestamp = 2;
+  string from = 3;
+  string nickname = 4;
+  reserved 5 to 10;
+  oneof packet {
+    EchoPacket echo = 11;
+    ChannelPacket channel = 12;
+    FramePacket frame = 13;
+    ChatPacket chat = 14;
+  }
+}
+
+message EchoPacket {
+  google.protobuf.Timestamp timestamp = 1;
+}
+
+message ChannelPacket {
+  string channel = 1;
+  string message = 2;
+}
+
+message FramePacket {
+  bytes frame = 1;
+}
+
+enum ChatType {
+  CHAT_TYPE_UNSPECIFIED = 0;
+  CHAT_TYPE_SYSTEM = 1;
+  CHAT_TYPE_PRIVATE = 2;
+  CHAT_TYPE_GROUP = 3;
+}
+
+message ChatPacket {
+  ChatType type = 1;
+  string to = 2;
+  string content = 3;
+}
